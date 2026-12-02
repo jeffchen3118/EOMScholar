@@ -1,0 +1,46 @@
+name: Build and publish Scholar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch fixed public source
+        shell: bash
+        run: |
+          mkdir -p work/source work/site-assessment
+          curl --fail --location --retry 3 https://codeload.github.com/binusa101106159-oss/workspace_blank/tar.gz/73c9dbf7691adbbcc67bf1eef04b72a9c381b900 -o work/source.tar.gz
+          tar -xzf work/source.tar.gz -C work/source --strip-components 1
+          curl --fail --location --retry 3 https://api.github.com/repos/binusa101106159-oss/workspace_blank/git/trees/73c9dbf7691adbbcc67bf1eef04b72a9c381b900?recursive=1 -o work/tree.json
+          node -e 'const fs=require("fs"),t=JSON.parse(fs.readFileSync("work/tree.json"));if(t.truncated||t.sha!=="ed47c39a06f037bf461d6b63ab028cb2b42ad3c3")throw Error("Source tree mismatch");fs.writeFileSync("work/site-assessment/source-tree.json",JSON.stringify({sha:"73c9dbf7691adbbcc67bf1eef04b72a9c381b900",rootTreeSha:t.sha,tree:t.tree.filter(x=>x.type==="blob").map(({path,sha,size})=>({path,sha,size}))}));'
+      - name: Build and verify complete site
+        shell: bash
+        run: |
+          node build.mjs
+          node work/verify-distillation.cjs
+          cp functional-spec.md outputs/scholar-distilled/functional-spec.md
+          cp functional-spec.md outputs/scholar-distilled/dist/knowledge/functional-spec.md
+          cp mobile-verification.md outputs/scholar-distilled/dist/knowledge/mobile-verification.md
+          cp outputs/scholar-distilled/verification.json outputs/scholar-distilled/dist/knowledge/verification.json
+          touch outputs/scholar-distilled/dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: outputs/scholar-distilled/dist
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
