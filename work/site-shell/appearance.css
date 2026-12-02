@@ -29,3 +29,8 @@ html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-day.cal
 html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-day.cal-month-start:not(.cal-holiday){background:var(--soft)!important}
 html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-day.cal-tinted{background:var(--surface)!important;background:color-mix(in srgb,var(--cal-tint) 24%,var(--surface))!important}
 html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-swatches button[data-color]:not([data-color=""]){background:var(--cal-sw)!important}
+/* These form containers have their own dark backgrounds in the source modules. */
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(#dc-form,.lx-global-form,.lx-global-popup){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;color-scheme:light}
+html[data-appearance]:not([data-appearance="dark"]) #certificates-panel .dc-shell :is(input,textarea){color-scheme:light}
+html[data-appearance]:not([data-appearance="dark"]) #laws-panel .lx-global-popup [role="option"]:is(:hover,[aria-selected="true"]){background:var(--selection)!important;color:var(--accent)!important}
+html[data-appearance]:not([data-appearance="dark"]) #laws-panel .lx-global-form svg{color:var(--ink)!important;stroke:currentColor!important}
