@@ -28,7 +28,7 @@ const calendar=path.join(dist,'calendar/calendar.js');let cal=fs.readFileSync(ca
 cal=cal.replace('<section class="cal-patient-section" aria-labelledby="cal-patients-title">','<section class="cal-patient-section" aria-labelledby="cal-patients-title" hidden>').replace('<a href="#cases">個案追蹤</a>','');write(calendar,cal);
 const original=fs.readFileSync(path.join(src,'index.html'),'utf8');
 write(path.join(dist,'original-base.css'),[...original.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n'));
-for(const name of ['index.html','shell.css','shell.js','knowledge.html','knowledge.js'])copyGenerated(name);
+for(const name of ['index.html','shell.css','shell.js','knowledge.html','knowledge.js','appearance.css','appearance.js','favicon.svg'])copyGenerated(name);
 function copyGenerated(name){write(path.join(dist,name),fs.readFileSync(path.join(root,'work/site-shell',name),'utf8'));}
 const manifest={source:'https://github.com/binusa101106159-oss/workspace_blank',sourceCommit:tree.sha,date:'2026-12-02',sourceFilesVerified:tree.tree.length,retainedFiles:verified.length,excluded:['Wordle','Crossword','Sudoku','2048','踩地雷','計算機頁面','個案追蹤','AMA'],storage:'page-memory-only',files:verified};
 for(const f of verified)f.outputSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(dist,f.path))).digest('hex');

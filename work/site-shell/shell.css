@@ -11,3 +11,7 @@
  #forms-panel .fm-footer button{flex:1!important;width:auto!important;min-height:42px;margin:0!important;padding:8px 6px!important;font-size:14px!important}
  #forms-panel .fm-content{padding-bottom:150px!important}
 }
+#games-nav{display:flex;gap:5px;overflow-x:auto;padding:7px 16px;background:#112138;border-bottom:1px solid #ffffff16;flex:none;scrollbar-width:thin}
+#games-nav a{display:block;white-space:nowrap;padding:9px 12px;border-radius:9px;text-decoration:none;color:#b8c8de;font-size:14px;border:1px solid transparent}
+#games-nav a[aria-current]{background:#9bd6cc18;color:#cdf6ef;border-color:#9bd6cc55}
+@media(max-width:700px){.header-links{align-items:center}.appearance-control{flex-basis:100%;justify-content:flex-end}.appearance-control select{min-height:36px}#games-nav{padding:5px 6px}}

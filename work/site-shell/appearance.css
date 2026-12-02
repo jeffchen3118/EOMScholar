@@ -1,0 +1,31 @@
+.appearance-control{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}.appearance-control select{font:inherit;padding:6px 9px;min-height:36px;max-width:130px;border:1px solid #ffffff40;border-radius:8px;color:inherit;background:#14243a;cursor:pointer}
+html[data-appearance="sage"]{--paper:#edf3ee;--surface:#f6f8f3;--soft:#e0eae2;--ink:#273e34;--muted:#53675a;--line:#bacbbe;--accent:#2d6654;--selection:#d3e5d8}
+html[data-appearance="blue"]{--paper:#edf2f7;--surface:#f6f8fa;--soft:#dfe8f0;--ink:#293e50;--muted:#53687b;--line:#bdcbd8;--accent:#35648a;--selection:#d4e3ef}
+html[data-appearance="stone"]{--paper:#f2f0eb;--surface:#f8f6f1;--soft:#e8e3d9;--ink:#423e37;--muted:#6b6358;--line:#cec6b7;--accent:#706249;--selection:#e3dccd}
+html[data-appearance]:not([data-appearance="dark"]){color-scheme:light;--distill-accent:var(--accent)}
+html[data-appearance]:not([data-appearance="dark"]) body{background:var(--paper)!important;background-image:none!important;color:var(--ink)!important}
+html[data-appearance]:not([data-appearance="dark"]) body::before,html[data-appearance]:not([data-appearance="dark"]) body::after{display:none!important}
+html[data-appearance]:not([data-appearance="dark"]) :is(.distill-header,#scholar-game-tabs,#study-nav,#games-nav,.session-notice,.appearance-control select){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-appearance]:not([data-appearance="dark"]) :is(.header-links,.brand span,#scholar-game-tabs a,#study-nav a,#games-nav a){color:var(--muted)!important}
+html[data-appearance]:not([data-appearance="dark"]) :is(#scholar-game-tabs,#study-nav,#games-nav) a[aria-current]{color:var(--accent)!important;background:var(--selection)!important;border-color:var(--line)!important;font-weight:650}
+/* Scope the light palette to interface surfaces; image pixels are never filtered. */
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(main,section,article,aside,header,footer,nav,fieldset,table,thead,tbody,tr,td,th,details,summary,dialog){background-color:var(--surface)!important;background-image:none!important;border-color:var(--line)!important;box-shadow:none!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,small,code,label,legend,li,dt,dd,div,section,article,aside,header,footer,summary,table,tr,td,th){color:var(--ink)!important;border-color:var(--line)!important;text-shadow:none!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels div{background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(button,input,textarea,select){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;accent-color:var(--accent)}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(a,button[aria-selected="true"],button[aria-pressed="true"]){color:var(--accent)!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(button[aria-selected="true"],button[aria-pressed="true"],.fm-answered,.mg-choice.right){background:var(--selection)!important;border-color:var(--accent)!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(.fm-side,.fm-actions,.fm-tabs,.fm-paper,.fm-content,.lx-scroll,.gx-scroll,.hx-scroll,.rv-side,.nt-side,.mg-wrap,.mg-card){background:var(--surface)!important;background-image:none!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(input,textarea)::placeholder{color:var(--muted)!important;opacity:1}
+html[data-appearance]:not([data-appearance="dark"]) #panels input:checked+span{background:var(--selection)!important;color:var(--accent)!important;border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(.mg-choice.wrong,.fm-attention,.ct-error){background:#f4dfda!important;color:#8a352b!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels mark{background:#e9dfb2!important;color:#493f1a!important}
+html[data-appearance]:not([data-appearance="dark"]) #panels :is(.nt-color-red,.rv-color-red){color:#a33c32!important}
+html[data-appearance]:not([data-appearance="dark"]) :is(.knowledge-page article,.knowledge-page select,.knowledge-page input,.knowledge-page button){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-appearance]:not([data-appearance="dark"]) .knowledge-page :is(a,.meta,.record-meta){color:var(--muted)!important}
+html[data-appearance]:not([data-appearance="dark"]) .knowledge-page header{border-color:var(--line)!important}
+html[data-appearance]:not([data-appearance="dark"]) :is(input,select,textarea,button,a):focus-visible{outline-color:var(--accent)!important}
+html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-day.cal-holiday{background:#f3e2dd!important;color:#833e34!important}
+html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-day.cal-month-start:not(.cal-holiday){background:var(--soft)!important}
+html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-day.cal-tinted{background:var(--surface)!important;background:color-mix(in srgb,var(--cal-tint) 24%,var(--surface))!important}
+html[data-appearance]:not([data-appearance="dark"]) #calendar-panel .cal-swatches button[data-color]:not([data-color=""]){background:var(--cal-sw)!important}
