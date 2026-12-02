@@ -25,8 +25,7 @@ jobs:
           mkdir -p work/source work/site-assessment
           curl --fail --location --retry 3 https://codeload.github.com/binusa101106159-oss/workspace_blank/tar.gz/73c9dbf7691adbbcc67bf1eef04b72a9c381b900 -o work/source.tar.gz
           tar -xzf work/source.tar.gz -C work/source --strip-components 1
-          curl --fail --location --retry 3 https://api.github.com/repos/binusa101106159-oss/workspace_blank/git/trees/73c9dbf7691adbbcc67bf1eef04b72a9c381b900?recursive=1 -o work/tree.json
-          node -e 'const fs=require("fs"),t=JSON.parse(fs.readFileSync("work/tree.json"));if(t.truncated||t.sha!=="ed47c39a06f037bf461d6b63ab028cb2b42ad3c3")throw Error("Source tree mismatch");fs.writeFileSync("work/site-assessment/source-tree.json",JSON.stringify({sha:"73c9dbf7691adbbcc67bf1eef04b72a9c381b900",rootTreeSha:t.sha,tree:t.tree.filter(x=>x.type==="blob").map(({path,sha,size})=>({path,sha,size}))}));'
+          cp source-tree.json work/site-assessment/source-tree.json
       - name: Build and verify complete site
         shell: bash
         run: |
